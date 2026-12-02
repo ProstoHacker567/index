@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>Lo$1 Sh%op — Telegram Stars</title>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#04070f;--text:#f2f7ff;--muted:#8fa8cf;--line:rgba(255,255,255,.16);--b1:#2f7bff;--b2:#35d0ff;
+--spring:cubic-bezier(.34,1.56,.64,1);--smooth:cubic-bezier(.22,1,.36,1);
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","San Francisco","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-weight:300;letter-spacing:.1px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+b{font-weight:400}
+
+/* ---------- фон ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.lines{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(90,150,255,.12) 22px 23px);}
+.lines.l2{background:repeating-linear-gradient(115deg,transparent 0 61px,rgba(53,208,255,.09) 61px 62px);}
+@keyframes slide{to{transform:translateX(60px)}}
+.orb{position:absolute;border-radius:50%;opacity:.5;will-change:transform;animation:float 18s ease-in-out infinite}
+.o1{width:420px;height:420px;background:radial-gradient(circle,#1d5cff 0,rgba(29,92,255,0) 68%);top:-80px;left:-90px}
+.o2{width:400px;height:400px;background:radial-gradient(circle,#00a8ff 0,rgba(0,168,255,0) 68%);bottom:-90px;right:-80px;animation-delay:-5s}
+.o3{width:300px;height:300px;background:radial-gradient(circle,#5b2bff 0,rgba(91,43,255,0) 68%);top:45%;left:55%;animation-delay:-8s;opacity:.35}
+@keyframes float{50%{transform:translate3d(30px,-40px,0)}}
+.waves{position:absolute;inset:0;width:100%;height:100%}
+.waves path{fill:none;vector-effect:non-scaling-stroke}
+.sp{position:absolute;bottom:-30px;opacity:.45;will-change:transform;animation:rise linear infinite}
+@keyframes rise{to{transform:translate3d(0,-110vh,0)}}
+
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:16px 16px 130px}
+@keyframes in{from{opacity:0;transform:translate3d(0,14px,0)}}
+
+/* ---------- жидкое стекло ---------- */
+.glass{position:relative;
+  background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 42%,rgba(110,170,255,.09));
+  border:1px solid rgba(255,255,255,.13);
+  background-color:rgba(14,24,48,.55);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.35),inset -1px -1px 0 rgba(255,255,255,.1),0 8px 18px rgba(0,0,0,.3)}
+/* блик, который идёт за пальцем / курсором */
+.glass.int::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(150px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.3),rgba(255,255,255,0) 62%);opacity:0;transition:opacity .45s ease}
+.glass.int.touch::before{opacity:1}
+
+
+/* ---------- шапка ---------- */
+.hero{border-radius:28px;padding:26px 22px;overflow:hidden;animation:in .45s var(--smooth) backwards}
+.hero::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-20deg);pointer-events:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.hero h1{margin:0;font-weight:200;font-size:30px;letter-spacing:-.4px;background:linear-gradient(90deg,#fff,var(--b2),var(--b1),#fff);-webkit-background-clip:text;background-clip:text;color:transparent;}
+@keyframes grad{to{background-position:300% 0}}
+.hero p{margin:8px 0 0;color:var(--muted);font-size:15px}
+
+/* ---------- вкладки ---------- */
+.tabs{display:flex;position:relative;margin:14px 0 0;padding:4px;border-radius:99px;animation:in .6s .1s var(--smooth) backwards}
+.tab{flex:1;position:relative;z-index:1;text-align:center;padding:11px 8px;border-radius:99px;font-size:14px;cursor:pointer;color:var(--muted);transition:color .35s;user-select:none}
+.tab.on{color:var(--text);font-weight:400}
+.pill{position:absolute;top:4px;bottom:4px;left:4px;width:50%;border-radius:99px;z-index:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.22);
+  
+  box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.5),inset -1px -1px 0 rgba(255,255,255,.15),0 6px 18px rgba(30,100,255,.35);
+  transition:left .4s var(--smooth),width .4s var(--smooth),transform .25s var(--smooth)}
+.pill.squish{transform:scale(1.07,.9)}
+
+h2{font-size:12px;font-weight:400;color:var(--muted);margin:24px 6px 10px;text-transform:uppercase;letter-spacing:1.6px;animation:in .6s .2s var(--smooth) backwards}
+
+input[type=text]{font-family:inherit;font-weight:300;width:100%;padding:15px 18px;border-radius:18px;color:var(--text);font-size:16px;outline:none;transition:border-color .3s,box-shadow .4s}
+input[type=text]::placeholder{color:var(--muted)}
+input[type=text]:focus{border-color:var(--b2);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.4),0 0 0 3px rgba(53,208,255,.2)}
+
+/* ---------- пакеты ---------- */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.grid .pack{grid-column:span 2}
+.grid .pack.wide{grid-column:span 3}
+.pack{border-radius:22px;padding:16px 6px 14px;text-align:center;cursor:pointer;
+  transition:transform .35s var(--smooth),border-color .25s,background-color .25s;animation:in .4s var(--smooth) backwards}
+@media(hover:hover){.pack:hover{transform:translate3d(0,-6px,0);border-color:rgba(255,255,255,.35);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.45),inset -1px -1px 0 rgba(255,255,255,.12),0 10px 22px rgba(47,123,255,.4)}}
+.pack:active{transform:scale(.97);transition-duration:.12s}
+.pack.on{border-color:var(--b2);background-color:rgba(60,130,255,.2);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.45),0 0 14px rgba(53,208,255,.4)}
+.pack b{font-size:21px;display:block;font-weight:300}
+.pack span{color:var(--muted);font-size:12px}
+.pack em{display:block;margin-top:6px;font-style:normal;font-weight:400;color:var(--b2);font-size:15px}
+.tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;
+  background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;font-size:11px;font-weight:400;padding:3px 10px;border-radius:99px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(47,123,255,.5)}
+
+/* ---------- оплата ---------- */
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pay{border-radius:22px;padding:16px 12px;text-align:center;cursor:pointer;transition:transform .25s var(--spring),border-color .2s,background-color .2s;animation:in .4s .15s var(--smooth) backwards}
+.pay.wide{grid-column:1/-1}
+.pay:active{transform:scale(.97)}
+.pay i{font-style:normal;font-size:28px;display:block;margin-bottom:6px;transition:transform .5s var(--spring)}
+.pay.on{border-color:var(--b2);background-color:rgba(60,130,255,.2)}
+.pay.on i{transform:scale(1.18)}
+.pay b{display:block;font-size:14px}
+.pay small{color:var(--muted);font-size:12px}
+.info{margin-top:12px;border-radius:20px;padding:14px 18px;font-size:14px;line-height:1.55;animation:in .5s var(--smooth) backwards}
+.wal{margin-top:10px;padding:12px;border-radius:16px;border:1px dashed var(--b2);word-break:break-all;font-weight:400;text-align:center;cursor:pointer;transition:background .3s,transform .5s var(--spring)}
+.wal:active{transform:scale(.97)}
+.info a{color:var(--b2);font-weight:400;text-decoration:none}
+
+/* ---------- нижняя панель ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-radius:28px 28px 0 0;border-bottom:0}
+.bar>div{max-width:480px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.sum small{display:block;color:var(--muted);font-size:12px}
+.sum b{font-size:22px;font-weight:300;color:var(--b2);display:inline-block;transition:transform .5s var(--spring)}
+.sum b.bump{transform:scale(1.18)}
+button{font-family:inherit;font-weight:400;flex:1;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:16px;font-size:16px;color:#fff;cursor:pointer;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(47,123,255,.95),rgba(53,208,255,.88));
+  box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.55),inset -1px -1px 0 rgba(255,255,255,.15),0 6px 14px rgba(47,123,255,.4);
+  transition:transform .25s var(--spring)}
+button::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);}
+button:active{transform:scale(.95)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:22px;line-height:1.6}
+
+/* ---------- уведомление (как Dynamic Island) ---------- */
+.toast{will-change:transform;position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translate(-50%,-180%) scale(.7);padding:13px 22px;border-radius:99px;z-index:20;max-width:90%;text-align:center;font-size:14px;
+  transition:transform .45s var(--smooth);background:rgba(8,16,36,.92)}
+.toast.show{transform:translate(-50%,0) scale(1)}
+
+/* ---------- шторка ---------- */
+.ov{position:fixed;inset:0;z-index:15;background:rgba(2,5,14,.7);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{width:100%;max-width:480px;border-radius:30px 30px 0 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .45s var(--smooth);background-color:rgba(10,22,50,.96)}
+.ov.show .sheet{transform:none}
+.grab{width:40px;height:5px;border-radius:99px;background:rgba(255,255,255,.35);margin:0 auto 14px}
+.sheet h3{margin:0 0 4px;font-weight:300;font-size:20px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row span{color:var(--muted)}
+.req{margin:14px 0;padding:14px;border-radius:18px;word-break:break-all;font-weight:400;font-size:15px;text-align:center;border:1px dashed var(--b2);cursor:pointer}
+.sheet button{width:100%;margin-top:8px}
+.sheet .ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);box-shadow:none}
+.sheet .ghost::after{display:none}
+
+/* ---------- вкладка «Как это работает» ---------- */
+.about .card{border-radius:22px;padding:16px 18px;margin-top:12px;line-height:1.6;font-size:14px;animation:in .5s var(--smooth) backwards}
+.about .card:nth-child(2){animation-delay:.08s}.about .card:nth-child(3){animation-delay:.16s}
+.about h3{margin:0 0 6px;font-size:17px;font-weight:300}
+.about .st{display:flex;gap:12px;align-items:flex-start;margin-top:10px}
+.about .st i{flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--b1),var(--b2));font-style:normal;display:grid;place-items:center;font-size:13px;font-weight:400;box-shadow:inset 1px 1px 0 rgba(255,255,255,.5)}
+.about a{color:var(--b2);text-decoration:none}
+@media(max-width:600px){.o3,.lines.l2,.waves{display:none}}
+.egg{position:fixed;inset:0;z-index:25;background:rgba(2,5,14,.78);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.egg.show{opacity:1;pointer-events:auto}
+.egg .card{width:100%;max-width:340px;border-radius:28px;padding:16px 16px 20px;text-align:center;background-color:rgba(10,22,50,.96);transform:scale(.8) translateY(20px);transition:transform .5s var(--spring)}
+.egg.show .card{transform:none}
+.egg img{width:100%;border-radius:20px;display:block;background:rgba(255,255,255,.06);min-height:120px}
+.egg h3{margin:14px 0 4px;font-weight:300;font-size:20px}
+.egg p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.egg button{width:100%}
+.egg .ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted);box-shadow:none}
+.egg .ghost::after{display:none}
+.hero h1{cursor:pointer;-webkit-user-select:none;user-select:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg">
+  <div class="lines"></div><div class="lines l2"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <svg class="waves" viewBox="0 0 800 1600" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="800" y2="0"><stop offset="0" stop-color="#2f7bff"/><stop offset=".5" stop-color="#35d0ff"/><stop offset="1" stop-color="#7a5bff"/></linearGradient></defs>
+    <path d="M-60,220 C140,60 300,390 480,220 S740,50 880,230" stroke="url(#wg)" stroke-width="1.4" opacity="0.55"></path>
+    <path d="M-60,520 C140,360 300,690 480,520 S740,350 880,530" stroke="url(#wg)" stroke-width="1" opacity="0.50"></path>
+    <path d="M-60,840 C140,680 300,1010 480,840 S740,670 880,850" stroke="url(#wg)" stroke-width="1.4" opacity="0.45"></path>
+    <path d="M-60,1130 C140,970 300,1300 480,1130 S740,960 880,1140" stroke="url(#wg)" stroke-width="1" opacity="0.40"></path>
+    <path d="M-60,1420 C140,1260 300,1590 480,1420 S740,1250 880,1430" stroke="url(#wg)" stroke-width="1.4" opacity="0.35"></path>
+    <path d="M-60,380 c80,-120 160,120 240,0 s160,-120 240,0 s160,120 240,0 s160,-120 240,0" stroke="url(#wg)" stroke-width="1" opacity=".35"></path>
+    <path d="M-60,1000 c80,-120 160,120 240,0 s160,-120 240,0 s160,120 240,0 s160,-120 240,0" stroke="url(#wg)" stroke-width="1" opacity=".35"></path>
+  </svg>
+  <div id="sp"></div>
+</div>
+
+<div class="wrap">
+  <div class="hero glass">
+    <h1>Lo$1 Sh%op</h1>
+    <p>Telegram Stars по честной цене в BYN. Быстро и удобно.</p>
+  </div>
+
+  <div class="tabs glass" id="tabs">
+    <div class="pill" id="pill"></div>
+    <div class="tab int on" data-t="shop">⭐ Магазин</div>
+    <div class="tab int" data-t="about">Как это работает?</div>
+  </div>
+
+  <div id="tab-shop">
+    <h2>Ваш @username</h2>
+    <input class="glass" type="text" id="user" placeholder="@username получателя" autocomplete="off">
+
+    <h2>Выберите пакет</h2>
+    <div class="grid" id="packs"></div>
+
+    <h2>Способ оплаты</h2>
+    <div class="pays" id="pays"></div>
+    <div class="info glass" id="info"></div>
+
+    <p class="note">Цены в белорусских рублях (BYN).<br>Звёзды приходят на аккаунт в течение нескольких минут после оплаты.</p>
+  </div>
+
+  <div id="tab-about" class="about" hidden>
+    <div class="card glass">
+      <h3>Почему это топ 🔥</h3>
+      Lo$1 Sh%op — это про скорость, адекватные цены и никакой воды. Выбрал пакет, оставил заявку, оплатил — и звёзды уже у тебя. Всё просто, как и должно быть.
+    </div>
+    <div class="card glass">
+      <h3>Звёзды — официально ✅</h3>
+      Все звёзды закидываем <b>официально через Fragment</b> — платформу, которую поддерживает сам Telegram. Никаких серых схем, никаких паролей и кодов от твоего аккаунта: нужен только @username.
+    </div>
+    <div class="card glass">
+      <h3>Как купить</h3>
+      <div class="st"><i>1</i><div>Вводишь свой @username и выбираешь пакет: от 50 до 500 звёзд.</div></div>
+      <div class="st"><i>2</i><div>Выбираешь способ оплаты: карта, крипта или личная встреча.</div></div>
+      <div class="st"><i>3</i><div>Оставляешь заявку — бот пришлёт её номер, а мы свяжемся с тобой в ЛС (<a href="" class="dmlink" target="_blank"></a>). Оплатил — и звёзды уже у тебя.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="bar glass" id="bar"><div>
+  <div class="sum"><small id="sl">К оплате</small><b id="total">0.00 BYN</b></div>
+  <button class="int" id="buy">Купить ⭐</button>
+</div></div>
+
+<div class="egg" id="egg"><div class="card glass">
+  <img id="egg-img" alt="" decoding="async">
+  <h3>Вы нашли пасхалку 🎉🥳</h3>
+  <p>Секретный бонус за любопытство ✨🌧️😎</p>
+  <button class="ghost int" id="egg-close">Закрыть</button>
+</div></div>
+<div class="toast glass" id="toast"></div>
+
+<div class="ov" id="ov"><div class="sheet glass">
+  <div class="grab"></div>
+  <h3>Оплата заказа</h3>
+  <div class="row"><span>Получатель</span><b id="m-user"></b></div>
+  <div class="row"><span>Звёзды</span><b id="m-stars"></b></div>
+  <div class="row"><span>Способ</span><b id="m-method"></b></div>
+  <div class="row"><span id="m-lbl">К оплате</span><b id="m-sum"></b></div>
+  <div class="req glass int" id="m-req" title="Нажмите, чтобы скопировать"></div>
+  <button class="int" id="paid">Я оплатил ✅</button>
+  <button class="ghost int" id="cancel">Отмена</button>
+</div></div>
+
+
+<script>
+/* ============ ЦЕНЫ И РЕКВИЗИТЫ — МЕНЯЙТЕ ТОЛЬКО ЗДЕСЬ ============ */
+const USDT_RATE = 3.2;  // сколько BYN стоит 1 USDT (обновляйте)
+const CONTACT  = "@uackl"; // ваш юзернейм для оплаты в ЛС
+const BOT      = "lolyshopstarsbot"; // юзернейм бота БЕЗ @ (например LoShopBot) — туда уходят заявки
+
+/* price — цена пакета в BYN, именно её видит покупатель. Меняйте числа как хотите. */
+const PACKS = [
+  {stars:50,  price:3.50},
+  {stars:75,  price:4.90, tag:"Хит"},
+  {stars:85,  price:5.50},
+  {stars:150, price:10.00, tag:"Выгодно"},
+  {stars:200, price:15.00},
+  {stars:250, price:18.50},
+  {stars:300, price:20.00, wide:true},
+  {stars:500, price:35.00, wide:true}
+];
+const PAYMENTS = {
+  card:   {icon:"💳", name:"Карта → карта",  sub:"BYN, по заявке", dm:true, code:"c"},
+  crypto: {icon:"🪙", name:"Криптовалюта",   sub:"USDT (сеть TON)", code:"k", req:"UQBHaEaDXXgTvB6V3-3f31ujyWZGDfbeYLgP8L7etdP9FZhN"},
+  meet:   {icon:"🤝", name:"Личная встреча", sub:"BYN, по заявке", dm:true, code:"m", wide:true}
+};
+/* ================================================================ */
+
+const DM = "https://t.me/"+CONTACT.replace("@","");
+const finalPrice = p => p.price;
+const fmt = n => n.toFixed(2)+" BYN";
+const $ = id => document.getElementById(id);
+let sel = {stars:75, price:finalPrice(PACKS[1])}, method = "card";
+
+PACKS.forEach((p,i)=>{
+  const el = document.createElement("div");
+  el.className = "pack glass int"+(p.stars===75?" on":"")+(p.wide?" wide":"");
+  el.style.animationDelay = (i*60)+"ms";
+  el.innerHTML = (p.tag?'<div class="tag">'+p.tag+'</div>':'')+'<b>⭐ '+p.stars+'</b><span>звёзд</span><em>'+fmt(finalPrice(p))+'</em>';
+  el.onclick = () => {
+    sel = {stars:p.stars, price:finalPrice(p)};
+    document.querySelectorAll(".pack").forEach(x=>x.classList.remove("on"));
+    el.classList.add("on"); setTotal(); if(method==="crypto") renderInfo();
+  };
+  $("packs").appendChild(el);
+});
+
+Object.keys(PAYMENTS).forEach(k=>{
+  const p = PAYMENTS[k], el = document.createElement("div");
+  el.className = "pay glass int"+(k===method?" on":"")+(p.wide?" wide":"");
+  el.innerHTML = '<i>'+p.icon+'</i><b>'+p.name+'</b><small>'+p.sub+'</small>';
+  el.onclick = () => {
+    method = k;
+    document.querySelectorAll(".pay").forEach(x=>x.classList.remove("on"));
+    el.classList.add("on"); renderInfo(); setTotal();
+  };
+  $("pays").appendChild(el);
+});
+
+const amountText = () => method==="crypto" ? (sel.price/USDT_RATE).toFixed(2)+" USDT" : fmt(sel.price);
+function renderInfo(){
+  const i = $("info"), link = '<a href="'+DM+'" target="_blank">'+CONTACT+'</a>';
+  if(method==="card"){
+    i.innerHTML = '💬 Оплата «Карта → карта»: нажмите <b>«Оставить заявку»</b> — бот пришлёт номер заявки, и мы свяжемся с вами в ЛС.<br>Или напишите нам сами: '+link;
+  }else if(method==="meet"){
+    i.innerHTML = '🤝 «Личная встреча» — оплата при встрече. Нажмите <b>«Оставить заявку»</b>, а место и время обсудим в ЛС.<br>Или напишите нам сами: '+link;
+  }else{
+    i.innerHTML = '🪙 Отправьте <b>'+amountText()+'</b> на кошелёк USDT в сети <b>TON</b>:<div class="wal int" id="wal">'+PAYMENTS.crypto.req+'</div><small style="color:var(--muted)">Нажмите на адрес, чтобы скопировать. Другие сети не подходят — деньги потеряются.</small>';
+    $("wal").onclick = () => { try{ navigator.clipboard.writeText(PAYMENTS.crypto.req); }catch(e){} toast("Адрес скопирован 📋"); };
+  }
+  i.style.animation = "none"; void i.offsetWidth; i.style.animation = "";
+}
+function setTotal(){
+  const t = $("total");
+  $("sl").textContent = sel.stars+" ⭐ к оплате";
+  t.textContent = amountText();
+  t.classList.add("bump"); setTimeout(()=>t.classList.remove("bump"),250);
+}
+let tt;
+function toast(msg){
+  const t = $("toast"); t.innerHTML = msg; t.classList.add("show");
+  clearTimeout(tt); tt = setTimeout(()=>t.classList.remove("show"),3200);
+}
+$("buy").onclick = () => {
+  const u = $("user").value.trim();
+  const name = u.replace(/^@/,"");
+  let err = "";
+  if(!name) err = "Введите @username";
+  else if(/[^A-Za-z0-9_]/.test(name)) err = "Только латинские буквы, цифры и _";
+  else if(!/^[A-Za-z]/.test(name)) err = "Username должен начинаться с буквы";
+  else if(name.length < 4) err = "Минимум 4 символа в username";
+  else if(name.length > 32) err = "Максимум 32 символа в username";
+  else if(name.endsWith("_")) err = "Username не может заканчиваться на _";
+  else if(name.includes("__")) err = "Нельзя два подчёркивания подряд";
+  if(err){ toast(err); $("user").focus(); return; }
+  const p = PAYMENTS[method];
+  $("m-user").textContent = u.startsWith("@")?u:"@"+u;
+  $("m-stars").textContent = sel.stars+" ⭐";
+  $("m-method").textContent = p.name;
+  $("m-sum").textContent = amountText();
+  $("m-req").textContent = p.dm ? "📝 Оплата и детали — в ЛС "+CONTACT : p.req;
+  $("paid").textContent = p.dm ? "Оставить заявку 📝" : "Я оплатил ✅ (оставить заявку)";
+  $("ov").classList.add("show");
+};
+$("m-req").onclick = () => {
+  if(PAYMENTS[method].dm){ window.open(DM,"_blank"); return; }
+  try{ navigator.clipboard.writeText(PAYMENTS[method].req); }catch(e){}
+  toast("Скопировано 📋");
+};
+$("cancel").onclick = () => $("ov").classList.remove("show");
+$("ov").addEventListener("click", e => { if(e.target===$("ov")) $("ov").classList.remove("show"); });
+/* заявка → бот: открываем t.me/BOT?start=o_<звёзды>_<способ>_<username>, бот сам создаёт номер и шлёт вам */
+function sendOrder(){
+  if(!/^[A-Za-z0-9_]{5,32}$/.test(BOT)){ toast("Укажите BOT (юзернейм бота) в настройках"); return; }
+  const name = $("user").value.trim().replace(/^@/,"");
+  const url = "https://t.me/"+BOT+"?start=o_"+sel.stars+"_"+PAYMENTS[method].code+"_"+name;
+  $("ov").classList.remove("show");
+  toast("📝 Открываю бота — нажмите Start, и заявка отправится");
+  const tg = window.Telegram && Telegram.WebApp;
+  setTimeout(()=>{ if(tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url,"_blank"); }, 350);
+}
+$("paid").onclick = sendOrder;
+
+/* ---------- пасхалка: тап по названию шопа ---------- */
+(function(){
+  const egg = $("egg"), img = $("egg-img");
+  const close = () => egg.classList.remove("show");
+  document.querySelector(".hero h1").addEventListener("click", () => {
+    if(!img.getAttribute("src")) img.src = "easter.gif"; // гифка грузится только при первом нажатии
+    egg.classList.add("show");
+    try{ window.Telegram && Telegram.WebApp.HapticFeedback.notificationOccurred("success"); }catch(e){}
+  });
+  $("egg-close").onclick = close;
+  egg.addEventListener("click", e => { if(e.target===egg) close(); });
+})();
+
+/* ---------- вкладки со скользящим стеклом ---------- */
+const pill = $("pill");
+function movePill(tab, animate=true){
+  pill.style.left = tab.offsetLeft+"px"; pill.style.width = tab.offsetWidth+"px";
+  if(animate){ pill.classList.add("squish"); setTimeout(()=>pill.classList.remove("squish"),280); }
+}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
+  movePill(t);
+  const shop = t.dataset.t==="shop";
+  $("tab-shop").hidden = !shop; $("tab-about").hidden = shop; $("bar").hidden = !shop;
+  window.scrollTo({top:0,behavior:"smooth"});
+}));
+const first = document.querySelector(".tab.on");
+pill.style.transition = "none"; movePill(first,false); void pill.offsetWidth; pill.style.transition = "";
+addEventListener("resize",()=>{ const a=document.querySelector(".tab.on"); pill.style.transition="none"; movePill(a,false); void pill.offsetWidth; pill.style.transition=""; });
+
+document.querySelectorAll(".dmlink").forEach(a=>{a.href=DM;a.textContent=CONTACT;});
+
+/* ---------- блик под пальцем ---------- */
+document.addEventListener("pointerdown",e=>{
+  const hit = e.target.closest && e.target.closest(".glass.int");
+  if(!hit) return;
+  const r = hit.getBoundingClientRect();
+  hit.style.setProperty("--mx",(e.clientX-r.left)+"px"); hit.style.setProperty("--my",(e.clientY-r.top)+"px");
+  hit.classList.add("touch");
+},{passive:true});
+function up(){ document.querySelectorAll(".touch").forEach(x=>x.classList.remove("touch")); }
+document.addEventListener("pointerup",up,{passive:true}); document.addEventListener("pointercancel",up,{passive:true});
+
+/* летающие звёзды */
+for(let i=0;i<6;i++){
+  const s = document.createElement("div");
+  s.className = "sp"; s.textContent = "✦";
+  s.style.left = Math.random()*100+"%";
+  s.style.color = i%2 ? "#35d0ff" : "#2f7bff";
+  s.style.fontSize = (10+Math.random()*16)+"px";
+  s.style.animationDuration = (10+Math.random()*14)+"s";
+  s.style.animationDelay = (-Math.random()*20)+"s";
+  $("sp").appendChild(s);
+}
+document.addEventListener("visibilitychange",()=>document.querySelector(".bg").style.display=document.hidden?"none":"");
+try{ if(window.Telegram&&Telegram.WebApp){ Telegram.WebApp.ready(); Telegram.WebApp.expand(); } }catch(e){}
+renderInfo(); setTotal();
+</script>
+</body>
+</html>
